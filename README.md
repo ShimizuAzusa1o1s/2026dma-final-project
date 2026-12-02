@@ -8,6 +8,8 @@ The research question asks whether an RS-budget reward can steer a frozen diffus
 | Path | Content |
 |---|---|
 | `experiments/diffqrcoder/` | DiffQRCoder baseline (B0): the released code with its history, plus our runner, configs, and results |
+| `tools/qr-codeword-map/` | codeword-to-module map of a QR symbol, with figures (task 1d) |
+| `tools/qr-measure/` | module grid, codeword errors and RS-budget usage per block, and decoding with ZXing and WeChat (task 3c) |
 
 ## Experiments
 
