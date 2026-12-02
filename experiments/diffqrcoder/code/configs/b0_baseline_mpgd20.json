@@ -1,6 +1,6 @@
 {
-  "run": "b0-srg150-mpgd20",
-  "note": "B0.2: b0-srg150 with SR-MPGD off -> 20 iterations (released SGD, lr 0.1).",
+  "run": "b0-baseline-mpgd20",
+  "note": "FROZEN 2026-12-02 (Stage 4). B0 baseline with SR-MPGD on (20 iterations, released SGD lr 0.1), the paper's headline setting. Change only run, prompts, splits, seeds, and limit. See docs/plan.md D17.",
   "sd": {
     "repo": "fp16-guy/Cetus-Mix_Whalefall_fp16_cleaned",
     "file": "cetusMix_Whalefall2_fp16.safetensors"
@@ -19,7 +19,7 @@
   "srmpgd_num_iteration": 20,
   "negative_prompt": "easynegative",
   "shared_latent": true,
-  "prompts": "code/configs/prompts-b0.json",
+  "prompts": "code/configs/prompts_b0.json",
   "splits": ["dev", "confirmation"],
   "seeds": [0, 1, 2],
   "limit": null

@@ -19,7 +19,7 @@
   "srmpgd_num_iteration": null,
   "negative_prompt": "easynegative",
   "shared_latent": true,
-  "prompts": "code/configs/prompts-b0.json",
+  "prompts": "code/configs/prompts_b0.json",
   "splits": ["dev"],
   "seeds": [0],
   "limit": null

@@ -1,6 +1,6 @@
 {
-  "run": "b0-smoke",
-  "note": "B0.0: b0-paper on one example (P1, seed 0) to measure runtime and VRAM.",
+  "run": "b0-srg50",
+  "note": "B0.1: b0-paper with lambda_1 500 -> 50 (calibrated in B0.1a), all 30 examples.",
   "sd": {
     "repo": "fp16-guy/Cetus-Mix_Whalefall_fp16_cleaned",
     "file": "cetusMix_Whalefall2_fp16.safetensors"
@@ -14,13 +14,13 @@
   "padding": 78,
   "num_inference_steps": 40,
   "controlnet_conditioning_scale": 1.35,
-  "scanning_robust_guidance_scale": 500,
+  "scanning_robust_guidance_scale": 50,
   "perceptual_guidance_scale": 3,
   "srmpgd_num_iteration": null,
   "negative_prompt": "easynegative",
   "shared_latent": true,
-  "prompts": "code/configs/prompts-b0.json",
-  "splits": ["dev"],
-  "seeds": [0],
-  "limit": 1
+  "prompts": "code/configs/prompts_b0.json",
+  "splits": ["dev", "confirmation"],
+  "seeds": [0, 1, 2],
+  "limit": null
 }

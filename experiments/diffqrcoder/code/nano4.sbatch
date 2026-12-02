@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Run one recipe of code/run.sh as a Slurm job on nano4 (one H200).
 #
-# Usage, from the repository root on the login node:
-#   sbatch --time 0:30:00 code/nano4.sbatch b0 code/configs/b0-smoke.json
-#   sbatch --time 1:00:00 code/nano4.sbatch b0 code/configs/b0-paper.json
+# Usage, from experiments/diffqrcoder/ on the login node:
+#   sbatch --time 0:30:00 code/nano4.sbatch b0 code/configs/b0_smoke.json
+#   sbatch --time 1:00:00 code/nano4.sbatch b0 code/configs/b0_baseline.json
 #
 # The job runs offline, so run code/prefetch.sh on the login node first.
 # Each H200 allows at most 12 CPU cores and 200 GB of host memory.

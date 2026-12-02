@@ -1,13 +1,13 @@
 {
-  "run": "b0-cal-demo2-v2",
-  "note": "B0.1a runner check: b0-cal-demo2 with QR Code Monster v1 -> v2. Compare with outputs/demo2_pycon.png.",
+  "run": "b0-cal-demo2",
+  "note": "B0.1a runner check: demo2.sh exactly, with run_diffqrcoder.py defaults for the rest. Compare with outputs/demo2_pycon.png.",
   "sd": {
     "repo": "fp16-guy/Cetus-Mix_Whalefall_fp16_cleaned",
     "file": "cetusMix_Whalefall2_fp16.safetensors"
   },
   "controlnet": {
     "repo": "monster-labs/control_v1p_sd15_qrcode_monster",
-    "subfolder": "v2"
+    "subfolder": null
   },
   "qrcode": "qrcodes/pycon.png",
   "module_size": 20,
@@ -19,7 +19,7 @@
   "srmpgd_num_iteration": null,
   "negative_prompt": "easynegative",
   "shared_latent": false,
-  "prompts": "code/configs/prompts-demo2.json",
+  "prompts": "code/configs/prompts_demo2.json",
   "splits": ["dev"],
   "seeds": [1],
   "limit": null

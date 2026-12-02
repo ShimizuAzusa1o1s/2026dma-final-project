@@ -1,6 +1,6 @@
 {
-  "run": "b0-srg150",
-  "note": "B0.1: b0-paper with lambda_1 500 -> 150 (calibrated in B0.1a), all 30 examples.",
+  "run": "b0-srg150-seeds345",
+  "note": "Stage 4 seed gap: b0-srg150 with seeds 0-2 -> 3-5.",
   "sd": {
     "repo": "fp16-guy/Cetus-Mix_Whalefall_fp16_cleaned",
     "file": "cetusMix_Whalefall2_fp16.safetensors"
@@ -19,8 +19,8 @@
   "srmpgd_num_iteration": null,
   "negative_prompt": "easynegative",
   "shared_latent": true,
-  "prompts": "code/configs/prompts-b0.json",
+  "prompts": "code/configs/prompts_b0.json",
   "splits": ["dev", "confirmation"],
-  "seeds": [0, 1, 2],
+  "seeds": [3, 4, 5],
   "limit": null
 }

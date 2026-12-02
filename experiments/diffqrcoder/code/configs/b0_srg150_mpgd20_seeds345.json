@@ -1,6 +1,6 @@
 {
-  "run": "b0-paper",
-  "note": "Released DiffQRCoder code with the paper's settings (docs/plan.md, Fixed settings).",
+  "run": "b0-srg150-mpgd20-seeds345",
+  "note": "Stage 4 seed gap: b0-srg150-mpgd20 with seeds 0-2 -> 3-5.",
   "sd": {
     "repo": "fp16-guy/Cetus-Mix_Whalefall_fp16_cleaned",
     "file": "cetusMix_Whalefall2_fp16.safetensors"
@@ -14,13 +14,13 @@
   "padding": 78,
   "num_inference_steps": 40,
   "controlnet_conditioning_scale": 1.35,
-  "scanning_robust_guidance_scale": 500,
+  "scanning_robust_guidance_scale": 150,
   "perceptual_guidance_scale": 3,
-  "srmpgd_num_iteration": null,
+  "srmpgd_num_iteration": 20,
   "negative_prompt": "easynegative",
   "shared_latent": true,
-  "prompts": "code/configs/prompts-b0.json",
+  "prompts": "code/configs/prompts_b0.json",
   "splits": ["dev", "confirmation"],
-  "seeds": [0, 1, 2],
+  "seeds": [3, 4, 5],
   "limit": null
 }

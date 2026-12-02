@@ -1,6 +1,6 @@
 {
-  "run": "b0-srg150-mpgd20-seeds345",
-  "note": "Stage 4 seed gap: b0-srg150-mpgd20 with seeds 0-2 -> 3-5.",
+  "run": "b0-srg150-mpgd20",
+  "note": "B0.2: b0-srg150 with SR-MPGD off -> 20 iterations (released SGD, lr 0.1).",
   "sd": {
     "repo": "fp16-guy/Cetus-Mix_Whalefall_fp16_cleaned",
     "file": "cetusMix_Whalefall2_fp16.safetensors"
@@ -19,8 +19,8 @@
   "srmpgd_num_iteration": 20,
   "negative_prompt": "easynegative",
   "shared_latent": true,
-  "prompts": "code/configs/prompts-b0.json",
+  "prompts": "code/configs/prompts_b0.json",
   "splits": ["dev", "confirmation"],
-  "seeds": [3, 4, 5],
+  "seeds": [0, 1, 2],
   "limit": null
 }

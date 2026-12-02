@@ -1,6 +1,6 @@
 {
-  "run": "b0-cal-srg50",
-  "note": "B0.1a: b0-cal-paper with lambda_1 500 -> 50, the value in demo2.sh.",
+  "run": "b0-cal-paper",
+  "note": "B0.1a calibration reference: b0-paper on dev with seed 0 only.",
   "sd": {
     "repo": "fp16-guy/Cetus-Mix_Whalefall_fp16_cleaned",
     "file": "cetusMix_Whalefall2_fp16.safetensors"
@@ -14,12 +14,12 @@
   "padding": 78,
   "num_inference_steps": 40,
   "controlnet_conditioning_scale": 1.35,
-  "scanning_robust_guidance_scale": 50,
+  "scanning_robust_guidance_scale": 500,
   "perceptual_guidance_scale": 3,
   "srmpgd_num_iteration": null,
   "negative_prompt": "easynegative",
   "shared_latent": true,
-  "prompts": "code/configs/prompts-b0.json",
+  "prompts": "code/configs/prompts_b0.json",
   "splits": ["dev"],
   "seeds": [0],
   "limit": null

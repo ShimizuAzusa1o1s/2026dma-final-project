@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
-# Run one named B0 recipe. Every GPU recipe goes through code/nano4.sbatch.
+# Run one named B0 recipe. On a personal GPU, run it directly. On nano4,
+# submit it through code/nano4.sbatch, because the login node has no GPU.
 #
-# Usage, from the repository root:
+# Usage, from experiments/diffqrcoder/:
 #   code/run.sh infer-b0 <config>...    generate images for every split in each config
 #   code/run.sh eval-b0 <config>...     score those images into results/<run>/
 #   code/run.sh collect-b0 <config>...  copy the images into results/<run>/images/

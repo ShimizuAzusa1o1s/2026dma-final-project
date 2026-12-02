@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
-# Download every weight file that the B0 jobs need, on the login node.
+# Download every weight file that the B0 runs need into $WORK (code/env.sh).
 #
-# Usage, from the repository root:
+# Usage, from experiments/diffqrcoder/:
 #   code/prefetch.sh
 #
-# The jobs run with HF_HUB_OFFLINE=1, so every file must be cached first.
-# The total is about 5 GB. A second run skips files that are already present.
+# Run it once before the first run. On nano4, run it on the login node,
+# because jobs run with HF_HUB_OFFLINE=1. The total is about 8 GB.
+# A second run skips files that are already present.
 set -euo pipefail
 
 source code/env.sh

@@ -1,6 +1,6 @@
 {
-  "run": "b0-cal-paper",
-  "note": "B0.1a calibration reference: b0-paper on dev with seed 0 only.",
+  "run": "b0-cal-demo2-v2",
+  "note": "B0.1a runner check: b0-cal-demo2 with QR Code Monster v1 -> v2. Compare with outputs/demo2_pycon.png.",
   "sd": {
     "repo": "fp16-guy/Cetus-Mix_Whalefall_fp16_cleaned",
     "file": "cetusMix_Whalefall2_fp16.safetensors"
@@ -9,18 +9,18 @@
     "repo": "monster-labs/control_v1p_sd15_qrcode_monster",
     "subfolder": "v2"
   },
-  "qrcode": "qrcodes/thanks_reviewer.png",
+  "qrcode": "qrcodes/pycon.png",
   "module_size": 20,
   "padding": 78,
   "num_inference_steps": 40,
-  "controlnet_conditioning_scale": 1.35,
-  "scanning_robust_guidance_scale": 500,
-  "perceptual_guidance_scale": 3,
+  "controlnet_conditioning_scale": 1.05,
+  "scanning_robust_guidance_scale": 50,
+  "perceptual_guidance_scale": 20,
   "srmpgd_num_iteration": null,
   "negative_prompt": "easynegative",
-  "shared_latent": true,
-  "prompts": "code/configs/prompts-b0.json",
+  "shared_latent": false,
+  "prompts": "code/configs/prompts_demo2.json",
   "splits": ["dev"],
-  "seeds": [0],
+  "seeds": [1],
   "limit": null
 }
