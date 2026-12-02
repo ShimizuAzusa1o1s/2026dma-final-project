@@ -10,6 +10,8 @@
 #   code/run.sh b0 <config>...          all three steps, one config after another
 #   code/run.sh fail-b0 <config>...     B0.5 failure analysis on the saved module
 #                                       maps (no GPU, so the login node may run it)
+#   code/run.sh budget-b0 <config>...   task 3d Step 0: RS-budget usage per image
+#                                       with tools/qr-measure (no GPU)
 set -euo pipefail
 
 source code/env.sh
@@ -73,6 +75,15 @@ fail_b0() {
         --results-dir "results/$run"
 }
 
+budget_b0() {
+    local config="$1" run
+    run="$(config_value "$config" run)"
+    "$python" code/budget.py \
+        --config "$config" \
+        --output-dir "$OUTPUTS/$run" \
+        --results-dir "results/$run"
+}
+
 recipe="${1:?usage: code/run.sh <recipe> <config>...}"
 shift
 if [[ $# -eq 0 ]]; then
@@ -92,6 +103,9 @@ for config in "$@"; do
             ;;
         fail-b0)
             fail_b0 "$config"
+            ;;
+        budget-b0)
+            budget_b0 "$config"
             ;;
         b0)
             infer_b0 "$config"

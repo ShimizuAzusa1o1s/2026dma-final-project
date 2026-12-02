@@ -141,12 +141,14 @@ def examples(config: dict[str, Any], split: str) -> list[tuple[str, str, int]]:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, required=True)
-    parser.add_argument("--split", required=True, choices=["dev", "confirmation"])
+    parser.add_argument("--split", required=True, help="one of the config's splits")
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--device", default="cuda")
     args = parser.parse_args()
 
     config = json.loads(args.config.read_text())
+    if args.split not in config["splits"]:
+        parser.error(f"--split {args.split!r} is not in {config['splits']}")
     out_dir = args.output_dir / args.split
     out_dir.mkdir(parents=True, exist_ok=True)
 

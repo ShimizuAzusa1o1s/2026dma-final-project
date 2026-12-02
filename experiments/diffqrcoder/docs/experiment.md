@@ -369,3 +369,106 @@ The code is V3-M, so its one RS block corrects t = 13 codeword errors. Each of t
 - Yet 14 of 60 final images fail WeChat and 35 fail ZXing, all within the budget. So in the baseline, decoding fails for reasons outside the RS budget, such as detection and sampling.
 - On scenes, stage 1 has 36 wrong data modules on average. The bound cannot show that this exceeds t. However, 36 modules spread at random over 70 codewords would hit about 28 codewords, and stage-1 SSR on scenes is 0%. So stage 1 very likely exceeds the budget on scenes, and stage 2's main job is to pull those images back within t.
 - Images that WeChat fails have about twice the near-miss modules of read images (14.6 against 7.1). This is a correlation only, because scenes have both more near-misses and more failures.
+
+The exact count in B0.6 replaces this bound.
+
+## B0.6 — RS-budget usage, Step 0 (task 3d)
+
+### Question
+
+How much of the RS budget does DiffQRCoder use? The guide's gate asks this: if the baseline already uses most of the budget, over-correction is weak, and the team rethinks the direction.
+
+### Method
+
+- Tools: `tools/qr-codeword-map/` (task 1d) and `tools/qr-measure/` (task 3c). Both have tests against ZXing and WeChat.
+- Recipe: `code/run.sh budget-b0 <config>`, no GPU. It writes `results/<run>/<split>.budget.jsonl` and `.budget.json`.
+- Runs: the frozen baseline (`b0-srg150` with seeds 0–5) and its SR-MPGD variant, 60 images each. Both stages are measured.
+- Count: wrong codewords in the one V3-M block, where a codeword is wrong if any of its 8 modules is. Usage is that count / t, with t = 13.
+- Reader: `window`, SRL's central-window mean. It was the only reader that passed the decoder check: it never counts more than t on an image that a decoder reads. Center-pixel readers counted up to 32 on decoded images, which is impossible.
+- Scale: 10 prompts × 6 seeds. The guide's full run uses 100 prompts.
+
+### Result
+
+Baseline (`b0-srg150`, 6 seeds), window reader:
+
+| Split | Stage | Wrong codewords, mean / median / max | Mean usage | Images over t |
+|---|---|---|---|---|
+| dev (36) | stage 1 | 5.97 / 3 / 26 | 46% | 5 |
+| dev (36) | final | 0.61 / 0 / 2 | 5% | 0 |
+| confirmation (24) | stage 1 | 21.3 / 17.5 / 48 | 163% | 15 |
+| confirmation (24) | final | 1.83 / 1 / 6 | 14% | 0 |
+
+With SR-MPGD, every final image has 0 wrong codewords.
+
+Decoder failures among final baseline images, all within the budget:
+
+| Split | WeChat fails | ZXing fails |
+|---|---|---|
+| dev (36) | 4 | 16 |
+| confirmation (24) | 10 | 19 |
+
+Figure: `results/b0-budget/budget_histogram.png` (`code/budget_figure.py`).
+
+### Analysis
+
+**Gate input: DiffQRCoder leaves most of the RS budget unused.** After stage 2, a final image uses 5% of the budget on average for single objects and 14% for scenes, and at most 46%. With SR-MPGD it uses none. Stage 1 often exceeds t on scenes, so the guidance does pull images back within the budget, and then keeps pushing far past what RS needs. This is the over-correction that the project's hypothesis predicts, so Step 0 supports a **go**.
+
+**However, the slack is RS slack, not decoding slack.** Every decoder failure happens within the budget: 14 of 60 for WeChat and 35 of 60 for ZXing. So something other than codeword errors stops the decoders, such as finder detection (B0.5). A reward that spends the slack can raise aesthetics only if it keeps that other part intact. The gate metric should therefore pair budget usage with decoder SSR.
+
+**Limits.**
+1. The window reader can only be shown not to overcount. If decoders sample differently, the true usage could be higher.
+2. There are 10 prompts and one code (V3-M). The guide's full run needs 100 prompts.
+3. Erasures are not modeled, so t = 13 is the error-only budget.
+
+## B0.7 — RS-budget usage, full run (task 3d)
+
+### Question
+
+Does the Step 0 result hold on the guide's full scale of 100 prompts?
+
+### Method
+
+- Config: `code/configs/b0_full.json`, the frozen `b0_baseline` with only `run`, `prompts`, `splits`, and `seeds` changed.
+- Prompts: `code/configs/prompts_full.json`, 100 new prompts. The `objects` split (O01–O50) holds one centered object each, across animals, food, tools, and plants. The `scenes` split (S01–S50) holds full scenes, across nature, cities, interiors, and fantasy. None repeats a B0 prompt.
+- Seed: 0 only, so each prompt gives one image. The B0 seed gap (0.11 SSR) applies to split-level means.
+- Job: 938467 (`8gpus`, 1 GPU), then `budget-b0` and `fail-b0` on the login node. The first try, job 938192, stopped at argument parsing, because `generate.py` and `evaluate.py` accepted only the splits `dev` and `confirmation`. Both scripts now accept any split that the config lists.
+- Decision rule for the gate (fixed before the result): over-correction holds if the mean final budget use is at most 50% in both splits.
+
+### Result
+
+Job 938467 ran 100 images in 1 job. Stage 2 took 8.9 s per image, with 14.3 GB peak VRAM.
+
+Wrong codewords per image (t = 13), `window` reader, with the `center_otsu` mean as a pessimistic contrast:
+
+| Split | Stage | Mean / median / max | Mean usage | Over t | `center_otsu` mean usage |
+|---|---|---|---|---|---|
+| objects (50) | stage 1 | 12.6 / 10 / 43 | 97% | 19 | 143% |
+| objects (50) | final | 0.70 / 0 / 3 | 5% | 0 | 32% |
+| scenes (50) | stage 1 | 14.1 / 12 / 40 | 109% | 22 | 169% |
+| scenes (50) | final | 1.58 / 1 / 23 | 12% | 1 | 46% |
+
+Decoders and aesthetics on final images:
+
+| Split | WeChat SSR | ZXing SSR | CLIP-aes, stage 1 → final |
+|---|---|---|---|
+| objects | 0.74 | 0.40 | 5.66 → 5.35 |
+| scenes | 0.68 | 0.20 | 6.29 → 5.60 |
+
+Under `window`, 29 of the 31 WeChat failures and 69 of the 70 ZXing failures are within the budget.
+
+Figure: `results/b0-full/budget_histogram.png`.
+
+### Analysis
+
+**Gate decision: go.** The mean final usage is 5% for objects and 12% for scenes, far below the 50% rule. The pessimistic `center_otsu` reader gives 32% and 46%, which also pass. So the result does not depend on the reader choice. It reproduces Step 0 (5% and 14%) on 100 new prompts.
+
+**The guidance overshoots by a wide margin.** Stage 1 is over t for 41 of 100 images, and SRPG brings all but one back within t. However, it does not stop at t: the median final image has 0 wrong codewords for objects and 1 for scenes. Meanwhile CLIP-aes falls by 0.31 for objects and 0.69 for scenes. This is the cost that a budget-aware reward could recover.
+
+**RS slack is not decoding slack.** Almost every decoder failure is within the budget, as in B0.6. Failed WeChat images have more wrong finder modules than read images (0.94 against 0.32). So the gate metric must pair budget usage with decoder SSR, and the reward must protect the finders.
+
+**Reader correction.** The `window` reader failed the decoder check on 2 of the 102 WeChat-read images: S36 final (23 counted) and O21 stage 1 (18 counted). The symbol is not inverted, because the inverted read counts 70. Instead, 29 of S36's 66 wrong modules lie within 0.05 of the fixed 0.5 threshold, in a mid-gray blue sky. WeChat thresholds locally, so it reads them correctly. So `window` is not a per-image upper bound, and B0.6's statement that it passed the check holds only on the 60 B0 images. The split means are robust, because both readers pass the gate.
+
+**Limits.**
+1. One seed per prompt, so a single image's count is noisy. The split means are the result.
+2. One code (V3-M, t = 13) and no erasures.
+3. The prompts were written for this run, not drawn from a public benchmark.

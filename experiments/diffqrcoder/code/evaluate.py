@@ -236,7 +236,7 @@ def mean_of(rows: list[dict[str, Any]], key: str) -> float | None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, required=True)
-    parser.add_argument("--split", required=True, choices=["dev", "confirmation"])
+    parser.add_argument("--split", required=True, help="one of the config's splits")
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--results-dir", type=Path, required=True)
     parser.add_argument("--models-dir", type=Path, required=True)
@@ -244,6 +244,8 @@ def main() -> None:
     args = parser.parse_args()
 
     config = json.loads(args.config.read_text())
+    if args.split not in config["splits"]:
+        parser.error(f"--split {args.split!r} is not in {config['splits']}")
     prompts = json.loads(Path(config["prompts"]).read_text())[args.split]
     image_dir = args.output_dir / args.split
     args.results_dir.mkdir(parents=True, exist_ok=True)

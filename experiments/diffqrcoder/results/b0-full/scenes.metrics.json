@@ -1,0 +1,31 @@
+{
+  "run": "b0-full",
+  "set": "scenes",
+  "config": "code/configs/b0_full.json",
+  "seeds": [
+    0
+  ],
+  "commit": "b0-frozen-2026-12-02-3-g9204720-dirty",
+  "n": 50,
+  "target": "Thanks reviewer!",
+  "metrics": {
+    "stage1_s": 1.7864,
+    "stage2_s": 8.8746,
+    "peak_vram_gb": 14.35,
+    "stage1_ssr_zxing": 0.06,
+    "stage1_ssr_wechat": 0.22,
+    "stage1_module_err_data": 0.0399,
+    "stage1_module_err_m0": 0.0126,
+    "stage1_clip_aes": 6.2925,
+    "stage1_clip_score": 0.2705,
+    "stage1_clip_m0": 0.2378,
+    "final_ssr_zxing": 0.2,
+    "final_ssr_wechat": 0.68,
+    "final_module_err_data": 0.0036,
+    "final_module_err_m0": 0.002,
+    "final_clip_aes": 5.6044,
+    "final_clip_score": 0.2402,
+    "final_clip_m0": 0.2138,
+    "forced_back_m0": 1.0
+  }
+}

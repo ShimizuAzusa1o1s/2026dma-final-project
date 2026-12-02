@@ -1,0 +1,63 @@
+{
+  "version": 3,
+  "ecc": "M",
+  "t": [
+    13
+  ],
+  "stage1/window": {
+    "n": 50,
+    "wrong_codewords_mean": 14.12,
+    "wrong_codewords_median": 12.0,
+    "wrong_codewords_max": 40,
+    "usage_mean": 1.086153846153846,
+    "usage_p90": 2.1615384615384614,
+    "within_budget": 28,
+    "over_half_budget": 40,
+    "zxing_fail_within_budget": 25,
+    "zxing_read_over_budget": 0,
+    "wechat_fail_within_budget": 17,
+    "wechat_read_over_budget": 0
+  },
+  "stage1/center_otsu": {
+    "n": 50,
+    "wrong_codewords_mean": 22.0,
+    "wrong_codewords_median": 21.0,
+    "wrong_codewords_max": 45,
+    "usage_mean": 1.6923076923076923,
+    "usage_p90": 3.0846153846153848,
+    "within_budget": 12,
+    "over_half_budget": 48,
+    "zxing_fail_within_budget": 9,
+    "zxing_read_over_budget": 0,
+    "wechat_fail_within_budget": 4,
+    "wechat_read_over_budget": 3
+  },
+  "final/window": {
+    "n": 50,
+    "wrong_codewords_mean": 1.58,
+    "wrong_codewords_median": 1.0,
+    "wrong_codewords_max": 23,
+    "usage_mean": 0.12153846153846155,
+    "usage_p90": 0.23846153846153859,
+    "within_budget": 49,
+    "over_half_budget": 2,
+    "zxing_fail_within_budget": 39,
+    "zxing_read_over_budget": 0,
+    "wechat_fail_within_budget": 16,
+    "wechat_read_over_budget": 1
+  },
+  "final/center_otsu": {
+    "n": 50,
+    "wrong_codewords_mean": 5.94,
+    "wrong_codewords_median": 4.5,
+    "wrong_codewords_max": 28,
+    "usage_mean": 0.4569230769230769,
+    "usage_p90": 0.8538461538461539,
+    "within_budget": 46,
+    "over_half_budget": 18,
+    "zxing_fail_within_budget": 36,
+    "zxing_read_over_budget": 0,
+    "wechat_fail_within_budget": 14,
+    "wechat_read_over_budget": 2
+  }
+}
