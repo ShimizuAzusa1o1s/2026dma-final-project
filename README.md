@@ -14,5 +14,9 @@ The research question asks whether an RS-budget reward can steer a frozen diffus
 - `experiments/diffqrcoder/docs/plan.md` holds the B0 plan, the decisions, and the progress log.
 - `experiments/diffqrcoder/docs/experiment.md` holds one section per experiment, with its results.
 - Each run's metrics, scores, and review grids are in `experiments/diffqrcoder/results/<run>/`.
+- `experiments/diffqrcoder/docs/run_guide.md` shows how to run the baseline on your own GPU (task 3a).
+- `experiments/diffqrcoder/docs/code_map.md` maps the released code to the paper (task 3b).
 
-To run a B0 recipe on nano4, start from `experiments/diffqrcoder/` and follow the usage lines at the top of `code/run.sh` and `code/nano4.sbatch`.
+## Naming
+
+File names use underscores, such as `run_guide.md`. Folder names use dashes, such as `results/b0-srg150/`.

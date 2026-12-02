@@ -13,7 +13,7 @@ Does the released pipeline load and run on one GPU, and what runtime and VRAM do
 
 ### Method
 
-- Baseline: `code/configs/b0-paper.json`
+- Baseline: `code/configs/b0_paper.json`
 - Change: none. One example only (P1, seed 0).
 - Runs: `b0-smoke` (seed 0)
 - Checks: both images are saved, and neither image is black from the safety checker. Both decoders read the QR target and report its ECC level and mask (D5). The job log records seconds per stage and peak GPU memory.
@@ -52,7 +52,7 @@ Which λ₁ and ControlNet version give the released code a usable baseline, and
 
 ### Method
 
-- Baseline: `code/configs/b0-cal-paper.json` (b0-paper on dev, seed 0, 6 examples)
+- Baseline: `code/configs/b0_cal_paper.json` (b0-paper on dev, seed 0, 6 examples)
 - Changes, one per run:
     - `b0-cal-srg150`: λ₁ 500 → 150
     - `b0-cal-srg50`: λ₁ 500 → 50, the value in `demo2.sh`
@@ -100,7 +100,7 @@ What SSR, module error rate, and CLIP-aes does the released DiffQRCoder code rea
 
 ### Method
 
-- Configs: `code/configs/b0-srg150.json` and `code/configs/b0-srg50.json`. They are `b0-paper` with λ₁ = 150 or λ₁ = 50, after B0.1a.
+- Configs: `code/configs/b0_srg150.json` and `code/configs/b0_srg50.json`. They are `b0-paper` with λ₁ = 150 or λ₁ = 50, after B0.1a.
 - Runs: `b0-srg150` and `b0-srg50` (seeds 0, 1, 2), job 932207
 - Decision: paired bootstrap of `b0-srg50` against `b0-srg150` on dev WeChat SSR and dev CLIP-aes, then a check on the confirmation set.
 - Reference values from the paper, Table 7: Stage-1-only SSR 60%, CLIP-aes 7.07. Two-stage with λ₁ = 500, λ₂ = 0: SSR 88%.
@@ -158,7 +158,7 @@ Does SR-MPGD with 20 iterations raise SSR over B0.1, and how much CLIP-aes does 
 
 ### Method
 
-- Baseline: `code/configs/b0-srg150.json` (the B0.1 result)
+- Baseline: `code/configs/b0_srg150.json` (the B0.1 result)
 - Change: `srmpgd_num_iteration` from null to 20.
 - Runs: `b0-srg150-mpgd20` (seeds 0, 1, 2), job 932899
 - Reference value from the paper, Table 7: SSR 100% with SR-MPGD.
@@ -199,7 +199,7 @@ Does the perceptual guidance scale λ₂ change the final image at all in the re
 
 ### Method
 
-- Baseline: `code/configs/b0-srg150.json` (the B0.1 result)
+- Baseline: `code/configs/b0_srg150.json` (the B0.1 result)
 - Change: `perceptual_guidance_scale` from 3 to 0.
 - Runs: `b0-srg150-pg0` (seeds 0, 1, 2), dev set only, job 932899
 - Prediction: the final images are identical pixel for pixel, because `PerceptualLoss` detaches its output (`diffqrcoder/losses/perceptual_loss.py:64`).
@@ -286,7 +286,7 @@ Do QR Monster v1 and v2 give different SSR or CLIP-aes under the paper settings?
 
 ### Method
 
-- Baseline: `code/configs/b0-paper.json`
+- Baseline: `code/configs/b0_paper.json`
 - Change: ControlNet weights from v2 to v1.
 - Runs: `b0-cn-v1` (seeds 0, 1, 2), dev set only
 
@@ -354,3 +354,18 @@ So SR-MPGD is a real trade-off, not a free gain or a free loss: it buys about 11
 **Budget.** The baseline is far inside one H200: it uses 10% of the VRAM, and 300 examples take about 55 min plus about 3 min of model loading and scoring. A full run fits the `8gpus` partition, and splitting the prompts over 8 jobs brings it under 10 min.
 
 **B0.5 holds and widens.** Module-perfect images can fail even WeChat. So module reading, SRL's or ours, is not enough to predict decoding.
+
+### Addendum — RS-budget bound (no codeword map)
+
+The code is V3-M, so its one RS block corrects t = 13 codeword errors. Each of the 567 data-region modules belongs to at most one codeword, so the count of wrong data modules is an upper bound on the count of wrong codewords. The exact count needs the codeword map of task 1d.
+"Near-miss" modules have a central-window mean within 0.1 of the 0.5 threshold. Counts use both seed sets of `b0-srg150` (60 images).
+
+| Split | Stage 1 wrong, mean / max | Final wrong, mean / max | Final near-miss, mean / max |
+|---|---|---|---|
+| dev (36) | 8.2 / 40 | 0.61 / 2 | 5.5 / 21 |
+| confirmation (24) | 36.2 / 109 | 2.04 / 11 | 13.8 / 39 |
+
+- After stage 2, every image is within the budget: at most 11 of 13 even with the loose bound, and 2 of 13 on average for scenes. With SR-MPGD, the count is 0 for all 60 images.
+- Yet 14 of 60 final images fail WeChat and 35 fail ZXing, all within the budget. So in the baseline, decoding fails for reasons outside the RS budget, such as detection and sampling.
+- On scenes, stage 1 has 36 wrong data modules on average. The bound cannot show that this exceeds t. However, 36 modules spread at random over 70 codewords would hit about 28 codewords, and stage-1 SSR on scenes is 0%. So stage 1 very likely exceeds the budget on scenes, and stage 2's main job is to pull those images back within t.
+- Images that WeChat fails have about twice the near-miss modules of read images (14.6 against 7.1). This is a correlation only, because scenes have both more near-misses and more failures.
