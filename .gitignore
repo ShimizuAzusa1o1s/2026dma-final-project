@@ -178,3 +178,6 @@ checkpoints/
 
 # output
 output/
+
+# B0 image copies: large PNGs that stay out of git (the grids are tracked)
+results/*/images/
