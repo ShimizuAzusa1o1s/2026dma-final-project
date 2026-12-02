@@ -1,6 +1,6 @@
 # Plan
 
-Status: **approved on 2026-12-02.** Stage 1 (setup) is in progress on branch `b0-baseline`.
+Status: **stages 1–3 done on 2026-12-02.** The B0 work lives in `experiments/diffqrcoder/` of the private team repo `ShimizuAzusa1o1s/2026dma-final-project`.
 
 Team guide: "Working Guide: Aesthetic QR-Code Final Project" (https://claude.ai/artifact/YbSVdMNa423ffHDbboSL6H).
 
@@ -160,6 +160,7 @@ B0.3 passes if the final images are identical pixel for pixel, which confirms th
 The user approved every recommended option on 2026-12-02.
 
 - 2026-12-02 — D1 Project location: `docs/`, `code/`, and `results/` live in this clone on branch `b0-baseline`. They move into the team's shared repo when it exists. Reason: the guide asks for one repo for all tools, and that repo does not exist yet.
+- 2026-12-02 — D1 updated: the B0 work moved into the private team repo `ShimizuAzusa1o1s/2026dma-final-project` as `experiments/diffqrcoder/`. A subtree merge keeps the released code's history and the three B0 commits. Reason: the user asked for one repo that syncs across workspaces, and chose a private repo over a public fork, because the docs hold the team's plan.
 - 2026-12-02 — D2 Baseline: the released code as is, bugs included. Reason: it is the code that others can run, and the deviations table records its gaps.
 - 2026-12-02 — D3 ControlNet: QR Monster v2 (the `v2/` subfolder). Reason: the paper uses v2. Inferred: the repo default path holds v1.
 - 2026-12-02 — D4 Negative prompt: the literal "easynegative". Reason: the released code passes it as text.
@@ -194,3 +195,4 @@ The user approved every recommended option on 2026-12-02.
 - 2026-12-02 — Job 932207 finished in 13.5 min. B0.1: λ₁ = 150 reached WeChat SSR 94% on dev and 58% on confirmation. λ₁ = 50 had higher CLIP-aes (+0.20, CI [0.06, 0.34]) but lower confirmation SSR (−0.50, CI [−0.75, −0.25]), so the rule keeps λ₁ = 150. The `demo2` rerun with v2 reproduced the authors' image, so the runner check passes.
 - 2026-12-02 — Added the `fail-b0` recipe and ran B0.5 on both B0.1 runs on the login node. Most ZXing failures show no more module errors than read images, and their finders are decorated. Submitted B0.2 and B0.3 as job 932899 (`8gpus`, 1 GPU, 45 min).
 - 2026-12-02 — Job 932899 finished in 11.3 min. B0.2: SR-MPGD raised WeChat SSR (dev 94% → 100%, confirmation 58% → 75%, intervals touch zero) and lowered CLIP-aes (confirmation −0.53, interval excludes zero), so it stays off by default (D16). B0.3: final images differ for λ₂ = 3 and λ₂ = 0, but identical configs also differ by up to 222 levels between jobs, so stage 2 is not deterministic. A CPU gradient check confirmed that `PerceptualLoss` returns a detached value. Stage 3 is complete.
+- 2026-12-02 — Committed stage 3 on `b0-baseline` (f7016e6, 151c947, 6870a49). Imported the branch into the private team repo as `experiments/diffqrcoder/` and pushed `main`. The working copy is now `/home/b12705048/workspace/2026dma-final-project/experiments/diffqrcoder`. The old clone `/home/b12705048/workspace/diffqrcoder` stays as an archive. The image copies were restored with `collect-b0`, and the regenerated grids match the committed ones.
