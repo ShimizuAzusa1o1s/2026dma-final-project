@@ -300,3 +300,57 @@ Do QR Monster v1 and v2 give different SSR or CLIP-aes under the paper settings?
 ### Analysis
 
 Pending.
+
+## Stage 4 — Seed gap, budget, and frozen config
+
+### Question
+
+Do the B0.1 and B0.2 decisions survive a second set of seeds? Does the baseline fit the budget of a full run?
+
+### Method
+
+- Runs: `b0-srg150-seeds345` and `b0-srg150-mpgd20-seeds345`. Each copies its base config with seeds 3, 4, 5 instead of 0, 1, 2. Job 934848 ran them from the team repo at commit 3fb2d6b.
+- Seed gap: the absolute difference of each run-level metric between seeds 0–2 and seeds 3–5.
+- Pooled bootstrap: B0.2 again, on both seed sets together (36 dev and 24 confirmation examples).
+- Budget: per-example time and peak VRAM from the 60 B0.1 and B0.2 examples, plus disk use on `/work`.
+
+### Result
+
+Seed gap, as seeds 0–2 → seeds 3–5:
+
+| Run, split | WeChat SSR | ZXing SSR | CLIP-aes |
+|---|---|---|---|
+| b0-srg150, dev | 94% → 83% | 50% → 61% | 5.27 → 5.32 |
+| b0-srg150, confirmation | 58% → 58% | 17% → 25% | 6.01 → 5.87 |
+| b0-srg150-mpgd20, dev | 100% → 100% | 61% → 67% | 5.12 → 5.16 |
+| b0-srg150-mpgd20, confirmation | 75% → 75% | 17% → 25% | 5.48 → 5.38 |
+
+So the seed gap is at most 0.11 for SSR and 0.14 for CLIP-aes.
+
+Pooled B0.2, `b0-srg150-mpgd20` − `b0-srg150`:
+
+| Metric | Dev Δ, 95% CI | Confirmation Δ, 95% CI |
+|---|---|---|
+| WeChat SSR | +0.11, [0.03, 0.22] | +0.17, [0.04, 0.33] |
+| CLIP-aes | −0.15, [−0.20, −0.11] | −0.51, [−0.69, −0.33] |
+
+Budget on one H200:
+
+| Item | `b0-baseline` | `b0-baseline-mpgd20` |
+|---|---|---|
+| Time per example | 10.8 s | 12.9 s |
+| Peak VRAM | 14.4 GB | 14.4 GB |
+| Disk per example | 1.5 MB | 1.5 MB |
+
+B0.5 on the new seeds: in `b0-srg150-mpgd20-seeds345` confirmation, WeChat fails 3 of 12 images, and all 3 have zero wrong modules.
+
+### Analysis
+
+**B0.1 holds.** The λ₁ = 50 loss on confirmation SSR (−0.50) is far above the seed gap, and so is its CLIP-aes gain on dev (+0.20 against a dev gap of 0.05).
+
+**B0.2 changes.** With 6 seeds, the SR-MPGD gain in WeChat SSR excludes zero on dev, and confirmation agrees. The dev gain (+0.11) equals the dev seed gap, so it is at the noise limit. The confirmation gain (+0.17) repeats in both seed sets. The CLIP-aes cost is far above the seed gap on both splits.
+So SR-MPGD is a real trade-off, not a free gain or a free loss: it buys about 11–17 points of SSR for 0.15–0.51 of CLIP-aes. The decision rule cannot pick a side, because the two metrics move in opposite directions.
+
+**Budget.** The baseline is far inside one H200: it uses 10% of the VRAM, and 300 examples take about 55 min plus about 3 min of model loading and scoring. A full run fits the `8gpus` partition, and splitting the prompts over 8 jobs brings it under 10 min.
+
+**B0.5 holds and widens.** Module-perfect images can fail even WeChat. So module reading, SRL's or ours, is not enough to predict decoding.

@@ -129,7 +129,7 @@ So B0 is mainly descriptive. The rule applies to B0.2, and its outcome only deci
 - [x] 1 Setup — environment, weights, `code/` runner and evaluator, smoke run (B0.0)
 - [x] 2 Plan — this document, after approval
 - [x] 3 Experiment loop — B0.1a, B0.1, B0.2, B0.3, B0.5
-- [ ] 4 Fix config — choose the baseline config for the 3d full run and for Toy B
+- [x] 4 Fix config — `code/configs/b0-baseline.json` and `code/configs/b0-baseline-mpgd20.json`, frozen on 2026-12-02 (D17)
 - [ ] 5 Report — 3a run guide and 3b code map, each at most one page, for the next sync
 
 ## Experiments
@@ -176,6 +176,7 @@ The user approved every recommended option on 2026-12-02.
 - 2026-12-02 — B0.1 calibration: λ₁ = 500 is dropped, and B0.1 compares λ₁ = 150 with λ₁ = 50. Reason: B0.1a, where λ₁ = 500 damaged 3 of 6 images.
 - 2026-12-02 — D15 Baseline λ₁ = 150. Reason: B0.1, where λ₁ = 50 lowered confirmation WeChat SSR from 58% to 8% (CI [−0.75, −0.25]). λ₁ = 50 had better CLIP-aes, so a λ₁ sweep can later trace the trade-off curve.
 - 2026-12-02 — D16 SR-MPGD stays off in the default baseline. Reason: B0.2, where its SSR gain had intervals that touch zero (dev [0.00, 0.17]) and its CLIP-aes loss excluded zero on both splits (confirmation −0.53, [−0.74, −0.33]). The team reports `b0-srg150-mpgd20` as a second baseline variant, because the paper's headline uses SR-MPGD.
+- 2026-12-02 — D17 Frozen baseline (Stage 4). `b0-baseline` is `b0-srg150` (SRPG, λ₁ = 150, QR Monster v2, SR-MPGD off). `b0-baseline-mpgd20` is `b0-srg150-mpgd20`. Only `run`, `prompts`, `splits`, `seeds`, and `limit` may change. D16 is revised: with 6 seeds, SR-MPGD's SSR gain excludes zero (dev +0.11, [0.03, 0.22]; confirmation +0.17, [0.04, 0.33]), so the reason "intervals touch zero" no longer holds. SR-MPGD is a trade-off, because it also costs 0.15–0.51 CLIP-aes. Both configs stay frozen. The user confirmed `b0-baseline` as the primary, because Toy B replaces the guidance loss and SR-MPGD would apply SRL again after it.
 - 2026-12-02 — D14 Failure analysis: add B0.5 with steps 1–2 only. It counts wrong modules by region (finder, format, timing, alignment, data) and checks decoder agreement. Reason: codeword and budget counts belong to member A's tasks 1d and 3c, so B0 does not duplicate them.
 
 ## Progress log
@@ -196,3 +197,4 @@ The user approved every recommended option on 2026-12-02.
 - 2026-12-02 — Added the `fail-b0` recipe and ran B0.5 on both B0.1 runs on the login node. Most ZXing failures show no more module errors than read images, and their finders are decorated. Submitted B0.2 and B0.3 as job 932899 (`8gpus`, 1 GPU, 45 min).
 - 2026-12-02 — Job 932899 finished in 11.3 min. B0.2: SR-MPGD raised WeChat SSR (dev 94% → 100%, confirmation 58% → 75%, intervals touch zero) and lowered CLIP-aes (confirmation −0.53, interval excludes zero), so it stays off by default (D16). B0.3: final images differ for λ₂ = 3 and λ₂ = 0, but identical configs also differ by up to 222 levels between jobs, so stage 2 is not deterministic. A CPU gradient check confirmed that `PerceptualLoss` returns a detached value. Stage 3 is complete.
 - 2026-12-02 — Committed stage 3 on `b0-baseline` (f7016e6, 151c947, 6870a49). Imported the branch into the private team repo as `experiments/diffqrcoder/` and pushed `main`. The working copy is now `/home/b12705048/workspace/2026dma-final-project/experiments/diffqrcoder`. The old clone `/home/b12705048/workspace/diffqrcoder` stays as an archive. The image copies were restored with `collect-b0`, and the regenerated grids match the committed ones.
+- 2026-12-02 — Stage 4. Job 934848 (`8gpus`, 1 GPU) reran both baseline variants with seeds 3–5. Seed gap: at most 0.11 SSR and 0.14 CLIP-aes. B0.1 holds. On 6 seeds, B0.2 becomes a trade-off (D17). Budget: 10.8 s and 14.4 GB per example. Froze `b0-baseline` and `b0-baseline-mpgd20`.
