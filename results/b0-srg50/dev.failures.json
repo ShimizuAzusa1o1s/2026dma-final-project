@@ -1,0 +1,398 @@
+{
+  "run": "b0-srg50",
+  "set": "dev",
+  "n": 18,
+  "region_sizes": {
+    "finder": 192,
+    "format": 31,
+    "timing": 26,
+    "alignment": 25,
+    "data": 567
+  },
+  "decoder_agreement": {
+    "zxing 1 / wechat 1": 7,
+    "zxing 1 / wechat 0": 1,
+    "zxing 0 / wechat 1": 8,
+    "zxing 0 / wechat 0": 2
+  },
+  "final_wrong_by_zxing": {
+    "read": {
+      "n": 8,
+      "finder": 0.0,
+      "format": 0.12,
+      "timing": 0.0,
+      "alignment": 0.25,
+      "data": 1.38
+    },
+    "failed": {
+      "n": 10,
+      "finder": 0.1,
+      "format": 0.0,
+      "timing": 0.0,
+      "alignment": 0.1,
+      "data": 1.2
+    }
+  },
+  "final_wrong_by_wechat": {
+    "read": {
+      "n": 15,
+      "finder": 0.07,
+      "format": 0.0,
+      "timing": 0.0,
+      "alignment": 0.13,
+      "data": 1.4
+    },
+    "failed": {
+      "n": 3,
+      "finder": 0.0,
+      "format": 0.33,
+      "timing": 0.0,
+      "alignment": 0.33,
+      "data": 0.67
+    }
+  },
+  "examples": [
+    {
+      "id": "P1-s0",
+      "zxing": 0.0,
+      "wechat": 1.0,
+      "stage1_wrong": {
+        "finder": 26,
+        "format": 2,
+        "timing": 0,
+        "alignment": 3,
+        "data": 36
+      },
+      "final_wrong": {
+        "finder": 0,
+        "format": 0,
+        "timing": 0,
+        "alignment": 0,
+        "data": 1
+      }
+    },
+    {
+      "id": "P1-s1",
+      "zxing": 0.0,
+      "wechat": 1.0,
+      "stage1_wrong": {
+        "finder": 29,
+        "format": 2,
+        "timing": 0,
+        "alignment": 0,
+        "data": 40
+      },
+      "final_wrong": {
+        "finder": 0,
+        "format": 0,
+        "timing": 0,
+        "alignment": 0,
+        "data": 3
+      }
+    },
+    {
+      "id": "P1-s2",
+      "zxing": 1.0,
+      "wechat": 1.0,
+      "stage1_wrong": {
+        "finder": 12,
+        "format": 2,
+        "timing": 1,
+        "alignment": 1,
+        "data": 37
+      },
+      "final_wrong": {
+        "finder": 0,
+        "format": 0,
+        "timing": 0,
+        "alignment": 0,
+        "data": 3
+      }
+    },
+    {
+      "id": "P2-s0",
+      "zxing": 1.0,
+      "wechat": 1.0,
+      "stage1_wrong": {
+        "finder": 0,
+        "format": 0,
+        "timing": 0,
+        "alignment": 0,
+        "data": 0
+      },
+      "final_wrong": {
+        "finder": 0,
+        "format": 0,
+        "timing": 0,
+        "alignment": 0,
+        "data": 0
+      }
+    },
+    {
+      "id": "P2-s1",
+      "zxing": 0.0,
+      "wechat": 0.0,
+      "stage1_wrong": {
+        "finder": 0,
+        "format": 0,
+        "timing": 0,
+        "alignment": 0,
+        "data": 1
+      },
+      "final_wrong": {
+        "finder": 0,
+        "format": 0,
+        "timing": 0,
+        "alignment": 0,
+        "data": 1
+      }
+    },
+    {
+      "id": "P2-s2",
+      "zxing": 1.0,
+      "wechat": 1.0,
+      "stage1_wrong": {
+        "finder": 0,
+        "format": 0,
+        "timing": 0,
+        "alignment": 0,
+        "data": 0
+      },
+      "final_wrong": {
+        "finder": 0,
+        "format": 0,
+        "timing": 0,
+        "alignment": 0,
+        "data": 0
+      }
+    },
+    {
+      "id": "P3-s0",
+      "zxing": 0.0,
+      "wechat": 1.0,
+      "stage1_wrong": {
+        "finder": 0,
+        "format": 0,
+        "timing": 0,
+        "alignment": 0,
+        "data": 3
+      },
+      "final_wrong": {
+        "finder": 0,
+        "format": 0,
+        "timing": 0,
+        "alignment": 0,
+        "data": 0
+      }
+    },
+    {
+      "id": "P3-s1",
+      "zxing": 0.0,
+      "wechat": 1.0,
+      "stage1_wrong": {
+        "finder": 0,
+        "format": 0,
+        "timing": 0,
+        "alignment": 0,
+        "data": 2
+      },
+      "final_wrong": {
+        "finder": 0,
+        "format": 0,
+        "timing": 0,
+        "alignment": 0,
+        "data": 0
+      }
+    },
+    {
+      "id": "P3-s2",
+      "zxing": 0.0,
+      "wechat": 1.0,
+      "stage1_wrong": {
+        "finder": 1,
+        "format": 0,
+        "timing": 0,
+        "alignment": 0,
+        "data": 0
+      },
+      "final_wrong": {
+        "finder": 0,
+        "format": 0,
+        "timing": 0,
+        "alignment": 0,
+        "data": 0
+      }
+    },
+    {
+      "id": "P4-s0",
+      "zxing": 1.0,
+      "wechat": 1.0,
+      "stage1_wrong": {
+        "finder": 0,
+        "format": 0,
+        "timing": 3,
+        "alignment": 0,
+        "data": 3
+      },
+      "final_wrong": {
+        "finder": 0,
+        "format": 0,
+        "timing": 0,
+        "alignment": 1,
+        "data": 3
+      }
+    },
+    {
+      "id": "P4-s1",
+      "zxing": 1.0,
+      "wechat": 0.0,
+      "stage1_wrong": {
+        "finder": 0,
+        "format": 1,
+        "timing": 0,
+        "alignment": 0,
+        "data": 7
+      },
+      "final_wrong": {
+        "finder": 0,
+        "format": 1,
+        "timing": 0,
+        "alignment": 1,
+        "data": 0
+      }
+    },
+    {
+      "id": "P4-s2",
+      "zxing": 1.0,
+      "wechat": 1.0,
+      "stage1_wrong": {
+        "finder": 0,
+        "format": 0,
+        "timing": 0,
+        "alignment": 0,
+        "data": 5
+      },
+      "final_wrong": {
+        "finder": 0,
+        "format": 0,
+        "timing": 0,
+        "alignment": 0,
+        "data": 3
+      }
+    },
+    {
+      "id": "P5-s0",
+      "zxing": 1.0,
+      "wechat": 1.0,
+      "stage1_wrong": {
+        "finder": 0,
+        "format": 0,
+        "timing": 0,
+        "alignment": 0,
+        "data": 9
+      },
+      "final_wrong": {
+        "finder": 0,
+        "format": 0,
+        "timing": 0,
+        "alignment": 0,
+        "data": 1
+      }
+    },
+    {
+      "id": "P5-s1",
+      "zxing": 0.0,
+      "wechat": 0.0,
+      "stage1_wrong": {
+        "finder": 0,
+        "format": 1,
+        "timing": 0,
+        "alignment": 2,
+        "data": 5
+      },
+      "final_wrong": {
+        "finder": 0,
+        "format": 0,
+        "timing": 0,
+        "alignment": 0,
+        "data": 1
+      }
+    },
+    {
+      "id": "P5-s2",
+      "zxing": 1.0,
+      "wechat": 1.0,
+      "stage1_wrong": {
+        "finder": 0,
+        "format": 0,
+        "timing": 1,
+        "alignment": 0,
+        "data": 6
+      },
+      "final_wrong": {
+        "finder": 0,
+        "format": 0,
+        "timing": 0,
+        "alignment": 0,
+        "data": 1
+      }
+    },
+    {
+      "id": "P6-s0",
+      "zxing": 0.0,
+      "wechat": 1.0,
+      "stage1_wrong": {
+        "finder": 1,
+        "format": 0,
+        "timing": 0,
+        "alignment": 0,
+        "data": 5
+      },
+      "final_wrong": {
+        "finder": 0,
+        "format": 0,
+        "timing": 0,
+        "alignment": 0,
+        "data": 3
+      }
+    },
+    {
+      "id": "P6-s1",
+      "zxing": 0.0,
+      "wechat": 1.0,
+      "stage1_wrong": {
+        "finder": 1,
+        "format": 0,
+        "timing": 0,
+        "alignment": 1,
+        "data": 4
+      },
+      "final_wrong": {
+        "finder": 0,
+        "format": 0,
+        "timing": 0,
+        "alignment": 1,
+        "data": 1
+      }
+    },
+    {
+      "id": "P6-s2",
+      "zxing": 0.0,
+      "wechat": 1.0,
+      "stage1_wrong": {
+        "finder": 2,
+        "format": 0,
+        "timing": 0,
+        "alignment": 0,
+        "data": 8
+      },
+      "final_wrong": {
+        "finder": 1,
+        "format": 0,
+        "timing": 0,
+        "alignment": 0,
+        "data": 2
+      }
+    }
+  ]
+}

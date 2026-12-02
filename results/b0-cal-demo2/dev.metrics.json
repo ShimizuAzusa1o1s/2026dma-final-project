@@ -1,0 +1,31 @@
+{
+  "run": "b0-cal-demo2",
+  "set": "dev",
+  "config": "code/configs/b0-cal-demo2.json",
+  "seeds": [
+    1
+  ],
+  "commit": "e24ea73-dirty",
+  "n": 1,
+  "target": "https://reurl.cc/axzD2Z",
+  "metrics": {
+    "stage1_s": 2.25,
+    "stage2_s": 8.92,
+    "peak_vram_gb": 14.35,
+    "stage1_ssr_zxing": 0.0,
+    "stage1_ssr_wechat": 0.0,
+    "stage1_module_err_data": 0.1481,
+    "stage1_module_err_m0": 0.0741,
+    "stage1_clip_aes": 4.8757,
+    "stage1_clip_score": 0.2783,
+    "stage1_clip_m0": 0.2335,
+    "final_ssr_zxing": 0.0,
+    "final_ssr_wechat": 0.0,
+    "final_module_err_data": 0.0388,
+    "final_module_err_m0": 0.0741,
+    "final_clip_aes": 4.9533,
+    "final_clip_score": 0.2625,
+    "final_clip_m0": 0.2989,
+    "forced_back_m0": 1.0
+  }
+}

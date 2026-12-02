@@ -1,0 +1,26 @@
+{
+  "run": "b0-paper",
+  "note": "Released DiffQRCoder code with the paper's settings (docs/plan.md, Fixed settings).",
+  "sd": {
+    "repo": "fp16-guy/Cetus-Mix_Whalefall_fp16_cleaned",
+    "file": "cetusMix_Whalefall2_fp16.safetensors"
+  },
+  "controlnet": {
+    "repo": "monster-labs/control_v1p_sd15_qrcode_monster",
+    "subfolder": "v2"
+  },
+  "qrcode": "qrcodes/thanks_reviewer.png",
+  "module_size": 20,
+  "padding": 78,
+  "num_inference_steps": 40,
+  "controlnet_conditioning_scale": 1.35,
+  "scanning_robust_guidance_scale": 500,
+  "perceptual_guidance_scale": 3,
+  "srmpgd_num_iteration": null,
+  "negative_prompt": "easynegative",
+  "shared_latent": true,
+  "prompts": "code/configs/prompts-b0.json",
+  "splits": ["dev", "confirmation"],
+  "seeds": [0, 1, 2],
+  "limit": null
+}

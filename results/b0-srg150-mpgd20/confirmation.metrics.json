@@ -1,0 +1,33 @@
+{
+  "run": "b0-srg150-mpgd20",
+  "set": "confirmation",
+  "config": "code/configs/b0-srg150-mpgd20.json",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "commit": "e24ea73-dirty",
+  "n": 12,
+  "target": "Thanks reviewer!",
+  "metrics": {
+    "stage1_s": 1.8083,
+    "stage2_s": 11.03,
+    "peak_vram_gb": 14.4317,
+    "stage1_ssr_zxing": 0.0,
+    "stage1_ssr_wechat": 0.0,
+    "stage1_module_err_data": 0.0632,
+    "stage1_module_err_m0": 0.0453,
+    "stage1_clip_aes": 6.407,
+    "stage1_clip_score": 0.275,
+    "stage1_clip_m0": 0.227,
+    "final_ssr_zxing": 0.1667,
+    "final_ssr_wechat": 0.75,
+    "final_module_err_data": 0.0,
+    "final_module_err_m0": 0.0,
+    "final_clip_aes": 5.4763,
+    "final_clip_score": 0.2506,
+    "final_clip_m0": 0.198,
+    "forced_back_m0": 1.0
+  }
+}

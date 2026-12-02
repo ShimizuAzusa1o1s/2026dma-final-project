@@ -1,0 +1,33 @@
+{
+  "run": "b0-srg50",
+  "set": "dev",
+  "config": "code/configs/b0-srg50.json",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "commit": "e24ea73-dirty",
+  "n": 18,
+  "target": "Thanks reviewer!",
+  "metrics": {
+    "stage1_s": 1.8067,
+    "stage2_s": 8.8956,
+    "peak_vram_gb": 14.35,
+    "stage1_ssr_zxing": 0.2222,
+    "stage1_ssr_wechat": 0.6667,
+    "stage1_module_err_data": 0.0168,
+    "stage1_module_err_m0": 0.0075,
+    "stage1_clip_aes": 5.6422,
+    "stage1_clip_score": 0.2377,
+    "stage1_clip_m0": 0.2302,
+    "final_ssr_zxing": 0.4444,
+    "final_ssr_wechat": 0.8333,
+    "final_module_err_data": 0.0024,
+    "final_module_err_m0": 0.0014,
+    "final_clip_aes": 5.4641,
+    "final_clip_score": 0.2311,
+    "final_clip_m0": 0.2181,
+    "forced_back_m0": 1.0
+  }
+}

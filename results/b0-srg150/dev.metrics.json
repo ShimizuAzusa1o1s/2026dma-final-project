@@ -1,0 +1,33 @@
+{
+  "run": "b0-srg150",
+  "set": "dev",
+  "config": "code/configs/b0-srg150.json",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "commit": "e24ea73-dirty",
+  "n": 18,
+  "target": "Thanks reviewer!",
+  "metrics": {
+    "stage1_s": 1.8283,
+    "stage2_s": 9.0867,
+    "peak_vram_gb": 14.345,
+    "stage1_ssr_zxing": 0.2222,
+    "stage1_ssr_wechat": 0.6667,
+    "stage1_module_err_data": 0.0168,
+    "stage1_module_err_m0": 0.0075,
+    "stage1_clip_aes": 5.6422,
+    "stage1_clip_score": 0.2377,
+    "stage1_clip_m0": 0.2302,
+    "final_ssr_zxing": 0.5,
+    "final_ssr_wechat": 0.9444,
+    "final_module_err_data": 0.0012,
+    "final_module_err_m0": 0.0,
+    "final_clip_aes": 5.2691,
+    "final_clip_score": 0.2289,
+    "final_clip_m0": 0.2196,
+    "forced_back_m0": 1.0
+  }
+}

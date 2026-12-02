@@ -1,0 +1,16 @@
+{
+  "dev": {
+    "P1": "Winter wonderland, fresh snowfall, evergreen trees, cozy log cabin, smoke rising from chimney, aurora borealis in night sky.",
+    "P2": "A purple snake",
+    "P3": "A single red apple on a wooden table, centered, soft studio lighting",
+    "P4": "A white ceramic teacup on a saucer, centered, plain light background",
+    "P5": "A small sailboat in the middle of a calm blue sea, top view",
+    "P6": "A full moon in the center of a dark night sky over mountains"
+  },
+  "confirmation": {
+    "C1": "A cozy coffee shop interior with warm lights and wooden furniture",
+    "C2": "A Japanese garden with a red bridge over a koi pond in autumn",
+    "C3": "A futuristic city skyline at night with neon lights",
+    "C4": "A bowl of ramen with an egg and green onions, top view, centered"
+  }
+}

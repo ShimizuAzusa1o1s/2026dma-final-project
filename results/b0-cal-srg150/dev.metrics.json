@@ -1,0 +1,31 @@
+{
+  "run": "b0-cal-srg150",
+  "set": "dev",
+  "config": "code/configs/b0-cal-srg150.json",
+  "seeds": [
+    0
+  ],
+  "commit": "e24ea73-dirty",
+  "n": 6,
+  "target": "Thanks reviewer!",
+  "metrics": {
+    "stage1_s": 1.8433,
+    "stage2_s": 8.795,
+    "peak_vram_gb": 14.345,
+    "stage1_ssr_zxing": 0.3333,
+    "stage1_ssr_wechat": 0.6667,
+    "stage1_module_err_data": 0.0165,
+    "stage1_module_err_m0": 0.0103,
+    "stage1_clip_aes": 5.5945,
+    "stage1_clip_score": 0.2357,
+    "stage1_clip_m0": 0.2234,
+    "final_ssr_zxing": 0.5,
+    "final_ssr_wechat": 1.0,
+    "final_module_err_data": 0.0015,
+    "final_module_err_m0": 0.0,
+    "final_clip_aes": 5.5492,
+    "final_clip_score": 0.2289,
+    "final_clip_m0": 0.2204,
+    "forced_back_m0": 1.0
+  }
+}
