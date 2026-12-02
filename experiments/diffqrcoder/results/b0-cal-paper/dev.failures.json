@@ -53,7 +53,7 @@
   },
   "examples": [
     {
-      "id": "P1-s0",
+      "id": "P1_s0",
       "zxing": 0.0,
       "wechat": 0.0,
       "stage1_wrong": {
@@ -72,7 +72,7 @@
       }
     },
     {
-      "id": "P2-s0",
+      "id": "P2_s0",
       "zxing": 1.0,
       "wechat": 1.0,
       "stage1_wrong": {
@@ -91,7 +91,7 @@
       }
     },
     {
-      "id": "P3-s0",
+      "id": "P3_s0",
       "zxing": 1.0,
       "wechat": 1.0,
       "stage1_wrong": {
@@ -110,7 +110,7 @@
       }
     },
     {
-      "id": "P4-s0",
+      "id": "P4_s0",
       "zxing": 1.0,
       "wechat": 1.0,
       "stage1_wrong": {
@@ -129,7 +129,7 @@
       }
     },
     {
-      "id": "P5-s0",
+      "id": "P5_s0",
       "zxing": 0.0,
       "wechat": 1.0,
       "stage1_wrong": {
@@ -148,7 +148,7 @@
       }
     },
     {
-      "id": "P6-s0",
+      "id": "P6_s0",
       "zxing": 0.0,
       "wechat": 1.0,
       "stage1_wrong": {

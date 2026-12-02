@@ -53,7 +53,7 @@
   },
   "examples": [
     {
-      "id": "C1-s3",
+      "id": "C1_s3",
       "zxing": 0.0,
       "wechat": 0.0,
       "stage1_wrong": {
@@ -72,7 +72,7 @@
       }
     },
     {
-      "id": "C1-s4",
+      "id": "C1_s4",
       "zxing": 0.0,
       "wechat": 0.0,
       "stage1_wrong": {
@@ -91,7 +91,7 @@
       }
     },
     {
-      "id": "C1-s5",
+      "id": "C1_s5",
       "zxing": 0.0,
       "wechat": 1.0,
       "stage1_wrong": {
@@ -110,7 +110,7 @@
       }
     },
     {
-      "id": "C2-s3",
+      "id": "C2_s3",
       "zxing": 1.0,
       "wechat": 1.0,
       "stage1_wrong": {
@@ -129,7 +129,7 @@
       }
     },
     {
-      "id": "C2-s4",
+      "id": "C2_s4",
       "zxing": 1.0,
       "wechat": 1.0,
       "stage1_wrong": {
@@ -148,7 +148,7 @@
       }
     },
     {
-      "id": "C2-s5",
+      "id": "C2_s5",
       "zxing": 0.0,
       "wechat": 1.0,
       "stage1_wrong": {
@@ -167,7 +167,7 @@
       }
     },
     {
-      "id": "C3-s3",
+      "id": "C3_s3",
       "zxing": 1.0,
       "wechat": 1.0,
       "stage1_wrong": {
@@ -186,7 +186,7 @@
       }
     },
     {
-      "id": "C3-s4",
+      "id": "C3_s4",
       "zxing": 0.0,
       "wechat": 1.0,
       "stage1_wrong": {
@@ -205,7 +205,7 @@
       }
     },
     {
-      "id": "C3-s5",
+      "id": "C3_s5",
       "zxing": 0.0,
       "wechat": 1.0,
       "stage1_wrong": {
@@ -224,7 +224,7 @@
       }
     },
     {
-      "id": "C4-s3",
+      "id": "C4_s3",
       "zxing": 0.0,
       "wechat": 1.0,
       "stage1_wrong": {
@@ -243,7 +243,7 @@
       }
     },
     {
-      "id": "C4-s4",
+      "id": "C4_s4",
       "zxing": 0.0,
       "wechat": 1.0,
       "stage1_wrong": {
@@ -262,7 +262,7 @@
       }
     },
     {
-      "id": "C4-s5",
+      "id": "C4_s5",
       "zxing": 0.0,
       "wechat": 0.0,
       "stage1_wrong": {

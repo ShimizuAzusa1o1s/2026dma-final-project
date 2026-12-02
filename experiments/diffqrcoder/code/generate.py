@@ -155,7 +155,8 @@ def main() -> None:
 
     with open(out_dir / "manifest.jsonl", "w") as manifest:
         for prompt_id, prompt, seed in examples(config, args.split):
-            example_id = f"{prompt_id}-s{seed}"
+            # Underscores, because the ID starts every output file name
+            example_id = f"{prompt_id}_s{seed}"
             stage1, final, record = generate_one(pipe, config, prompt, qrcode, seed)
             stage1.save(out_dir / f"{example_id}_stage1.png")
             final.save(out_dir / f"{example_id}_final.png")
