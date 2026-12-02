@@ -1,0 +1,31 @@
+{
+  "run": "b0-cal-cn-v1",
+  "set": "dev",
+  "config": "code/configs/b0-cal-cn-v1.json",
+  "seeds": [
+    0
+  ],
+  "commit": "e24ea73-dirty",
+  "n": 6,
+  "target": "Thanks reviewer!",
+  "metrics": {
+    "stage1_s": 1.8583,
+    "stage2_s": 8.9333,
+    "peak_vram_gb": 14.34,
+    "stage1_ssr_zxing": 0.0,
+    "stage1_ssr_wechat": 0.0,
+    "stage1_module_err_data": 0.199,
+    "stage1_module_err_m0": 0.2058,
+    "stage1_clip_aes": 5.6323,
+    "stage1_clip_score": 0.2291,
+    "stage1_clip_m0": 0.2154,
+    "final_ssr_zxing": 0.1667,
+    "final_ssr_wechat": 1.0,
+    "final_module_err_data": 0.0144,
+    "final_module_err_m0": 0.035,
+    "final_clip_aes": 4.0027,
+    "final_clip_score": 0.1492,
+    "final_clip_m0": 0.1621,
+    "forced_back_m0": 0.9744
+  }
+}

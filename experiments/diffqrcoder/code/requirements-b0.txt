@@ -1,0 +1,15 @@
+# Environment for the B0 baseline runs (docs/plan.md).
+# The first block repeats the upstream pins in requirements.txt.
+accelerate==1.3.0
+diffusers==0.32.2
+numpy==2.2.2
+torch==2.6.0
+torchvision==0.21.0
+tqdm==4.67.1
+transformers==4.48.3
+triton==3.2.0
+# The contrib build replaces opencv-python, because it holds the WeChat QR decoder.
+opencv-contrib-python==4.11.0.86
+# Evaluation: ZXing decoder and CLIP for the aesthetic and crop scores.
+open_clip_torch==2.30.0
+zxing-cpp==2.3.0

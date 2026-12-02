@@ -1,0 +1,302 @@
+# Experiments
+
+All runs use the fixed settings, splits, and metrics in `docs/plan.md`.
+SSR columns list ZXing first and the OpenCV WeChat decoder second (decision D7).
+Dev has 18 examples (P1–P6 × seeds 0–2). Confirmation has 12 examples (C1–C4 × seeds 0–2).
+M₀ is the provisional center region of 9 × 9 modules. Results stay empty until the runs end.
+
+## B0.0 — Smoke run (task 3a)
+
+### Question
+
+Does the released pipeline load and run on one GPU, and what runtime and VRAM does one example need?
+
+### Method
+
+- Baseline: `code/configs/b0-paper.json`
+- Change: none. One example only (P1, seed 0).
+- Runs: `b0-smoke` (seed 0)
+- Checks: both images are saved, and neither image is black from the safety checker. Both decoders read the QR target and report its ECC level and mask (D5). The job log records seconds per stage and peak GPU memory.
+
+### Result
+
+| Run | Stage 1 time | Stage 2 time | Peak VRAM |
+|---|---|---|---|
+| b0-smoke | 2.4 s | 8.9 s | 14.3 GB |
+
+Job 928580 on one H200 (driver 580.65.06) took 35 s, including model loading and evaluation.
+
+| Output | SSR (ZXing / WeChat) | Module error (data / M₀) | CLIP-aes | CLIP score |
+|---|---|---|---|---|
+| stage 1 | 0 / 0 | 6.3% / 1.2% | 6.48 | 0.306 |
+| final | 0 / 0 | 3.5% / 0.0% | 3.90 | 0.178 |
+
+### Analysis
+
+The pipeline, the evaluator, and the offline caches work end to end, so the setup check passes.
+The target code is ECC M with mask 4, which matches the paper.
+
+However, the one example shows a quality problem. The final image is oversaturated and blurred, and it has lost the scene, so CLIP-aes falls from 6.48 to 3.90.
+SRPG lowers the module error from 6.3% to 3.5%, but neither decoder reads the final image.
+The stage-1 image, from QR Monster v2 at scale 1.35, shows no visible QR structure.
+The authors' demo (`outputs/demo2_pycon.png`) is clean and scannable, but it uses λ₁ = 50, λ₂ = 20, ControlNet scale 1.05, and the repo's default ControlNet path.
+
+Inferred: λ₁ = 500 is too strong for the released SRL. Its Gaussian kernel is min-max scaled, so its weights sum to 13.5, not 1 (`scanning_robust_loss.py:28-35`). The paper does not state how its kernel is normalized. If the paper's kernel sums to 1, the released loss is about 13.5 times larger, and the paper's λ₁ does not carry over.
+This is one example, so it cannot fix a setting. It is a reason to calibrate before B0.1.
+
+## B0.1a — Calibration
+
+### Question
+
+Which λ₁ and ControlNet version give the released code a usable baseline, and does `code/generate.py` reproduce the authors' demo?
+
+### Method
+
+- Baseline: `code/configs/b0-cal-paper.json` (b0-paper on dev, seed 0, 6 examples)
+- Changes, one per run:
+    - `b0-cal-srg150`: λ₁ 500 → 150
+    - `b0-cal-srg50`: λ₁ 500 → 50, the value in `demo2.sh`
+    - `b0-cal-cn-v1`: QR Monster v2 → v1
+- Runner check: `b0-cal-demo2` copies `demo2.sh` with the `run_diffqrcoder.py` defaults. It uses `qrcodes/pycon.png`, seed 1, and separate noise per stage. Compare it with `outputs/demo2_pycon.png` by eye, because the GPU differs.
+- Images: `results/<run>/dev.grid.jpg` and `results/<run>/images/dev/`.
+- With 6 examples, this run only screens settings. The chosen setting is confirmed on all 30 examples in B0.1.
+
+### Result
+
+Job 931446 took 6.5 min on one H200. Final-image SSR counts examples, and the stage-1 SSR of the v2 runs is 2/6 (ZXing) and 4/6 (WeChat).
+
+| Run | Final SSR (ZXing / WeChat) | Module error, stage 1 → final | CLIP-aes, stage 1 → final |
+|---|---|---|---|
+| b0-cal-paper | 3/6 / 5/6 | 1.7% → 0.9% | 5.59 → 4.58 |
+| b0-cal-srg150 | 3/6 / 6/6 | 1.7% → 0.2% | 5.59 → 5.55 |
+| b0-cal-srg50 | 3/6 / 6/6 | 1.7% → 0.2% | 5.59 → 5.46 |
+| b0-cal-cn-v1 | 1/6 / 6/6 | 19.9% → 1.4% | 5.63 → 4.00 |
+| b0-cal-demo2 | 0/1 / 0/1 | 14.8% → 3.9% | 4.88 → 4.95 |
+
+### Analysis
+
+**λ₁ = 500 damages the image.** Three of six final images (P1, P5, P6) are oversaturated and blurred, and CLIP-aes falls by 1.0.
+With λ₁ = 150 or 50, every final image stays clean, WeChat reads all six, and CLIP-aes stays within 0.13 of stage 1.
+The two lower values do not differ on these 6 examples. So the proposal is to run both on all 30 examples in B0.1 and to let the decision rule choose.
+
+**QR Monster v2 is the right ControlNet (D3 holds).** With v1, stage 1 has 19.9% module errors, and SRPG then wrecks 4 of 6 images to fix them.
+With v2, stage 1 already follows the code (1.7% errors), so SRPG only needs small changes.
+
+**The runner check is inconclusive, and it points to v2.** With v1, the `demo2.sh` copy gives a stage-1 image with no visible code and a final image that does not decode.
+However, the authors' `outputs/demo2_pycon.png` has the same style as our v2 snake (P2): rose patterns inside the finders and a clean module grid.
+Inferred: the authors' local `checkpoints/control_v1p_sd15_qrcode_monster` held v2 weights. A rerun of `demo2` with v2 tests this.
+
+**Stage 1 and the final image differ in composition.** In `b0-cal-demo2`, which uses separate noise per stage as released, the final snake has no link to the stage-1 snake. This matches the claim that stage 1 does not reach stage 2. B0.3 still tests it directly.
+
+**ZXing is stricter than WeChat.** ZXing reads 3/6 final images where WeChat reads 5/6 or 6/6. The paper's qr-verify uses WeChat, so WeChat SSR is the number to compare with the paper. ZXing shows how robust the code is for a second decoder.
+
+**The forced-back fraction in M₀ carries little information here.** Stage 1 has almost no wrong modules in M₀ (v2: 0.2% after SRPG), so the fraction is 1.0 in every v2 run. It becomes useful in Toy B, where M holds an object.
+
+## B0.1 — Baseline with calibrated settings
+
+### Question
+
+What SSR, module error rate, and CLIP-aes does the released DiffQRCoder code reach with a calibrated λ₁, and is λ₁ = 150 or λ₁ = 50 better?
+
+### Method
+
+- Configs: `code/configs/b0-srg150.json` and `code/configs/b0-srg50.json`. They are `b0-paper` with λ₁ = 150 or λ₁ = 50, after B0.1a.
+- Runs: `b0-srg150` and `b0-srg50` (seeds 0, 1, 2), job 932207
+- Decision: paired bootstrap of `b0-srg50` against `b0-srg150` on dev WeChat SSR and dev CLIP-aes, then a check on the confirmation set.
+- Reference values from the paper, Table 7: Stage-1-only SSR 60%, CLIP-aes 7.07. Two-stage with λ₁ = 500, λ₂ = 0: SSR 88%.
+- Hand-off: the images and the 29 × 29 module maps go to the 3d owner for the quick Step 0 run.
+
+### Result
+
+Job 932207 took 13.5 min on one H200. Stage 1 is the same in both runs, because they share z_T and differ only in stage 2.
+Per example, stage 1 takes 1.8 s, stage 2 takes 9.0 s, and peak VRAM is 14.3 GB.
+
+| Run, split | SSR (ZXing / WeChat) | Module error, data (stage 1 → final) | CLIP-aes (stage 1 → final) |
+|---|---|---|---|
+| stage 1, dev | 22% / 67% | 1.68% | 5.64 |
+| b0-srg150, dev | 50% / **94%** | 1.68% → 0.12% | 5.64 → 5.27 |
+| b0-srg50, dev | 44% / 83% | 1.68% → 0.24% | 5.64 → 5.46 |
+| stage 1, confirmation | 0% / 0% | 6.32% | 6.41 |
+| b0-srg150, confirmation | 17% / **58%** | 6.32% → 0.41% | 6.41 → 6.01 |
+| b0-srg50, confirmation | 0% / 8% | 6.32% → 1.56% | 6.41 → 6.26 |
+
+Paired bootstrap, `b0-srg50` minus `b0-srg150`:
+
+| Metric | Dev Δ, 95% CI | Confirmation Δ, 95% CI |
+|---|---|---|
+| WeChat SSR | −0.11, [−0.28, 0.00] | −0.50, [−0.75, −0.25] |
+| ZXing SSR | −0.06, [−0.28, 0.17] | — |
+| CLIP-aes | +0.20, [0.06, 0.34] | +0.25, [0.12, 0.38] |
+
+CLIP score, dev, stage 1 → final: 0.238 → 0.229 (λ₁ = 150) and 0.238 → 0.231 (λ₁ = 50).
+Forced-back fraction in M₀: 1.0 where defined. Stage 1 has almost no wrong M₀ modules, so this measure carries little information for B0.
+
+### Analysis
+
+**λ₁ = 150 is the baseline.** λ₁ = 50 gives better aesthetics, and both splits agree on that.
+However, it scans worse: on confirmation, WeChat SSR falls from 58% to 8%, and that interval excludes zero.
+The decision rule adopts a change only if the confirmation set does not move against it, so λ₁ = 50 is not adopted.
+This is the robustness–aesthetics trade-off that the guide expects. A λ₁ sweep would give a curve, not one point.
+
+**The baseline is far below the paper's SSR on scenes.** The paper reports 99% SSR with SR-MPGD on its GPT-4 prompts.
+Here, λ₁ = 150 without SR-MPGD reaches 94% on the single-object dev prompts but only 58% on the scene prompts of the confirmation set.
+Stage 1 already struggles on scenes (6.3% module errors against 1.7% on dev), and SRPG does not close the gap. B0.2 tests whether SR-MPGD does.
+
+**SRPG lowers aesthetics, as expected.** CLIP-aes falls by 0.37 on dev and 0.40 on confirmation from stage 1 to the final image.
+This cost is the room that an RS-aware reward could recover.
+
+## B0.1b — Runner check with ControlNet v2
+
+`b0-cal-demo2-v2` repeats `demo2.sh` with QR Monster v2. Its final image matches the authors' `outputs/demo2_pycon.png` almost exactly: the same two snakes, roses inside the finders, and a white frame on wood. Both decoders read it.
+So `code/generate.py` reproduces the released code, and the authors' demo used v2 weights. The stage-1 snake has a different composition from the final snake, which fits the claim that stage 1 does not reach stage 2.
+
+## B0.2 — SR-MPGD on
+
+### Question
+
+Does SR-MPGD with 20 iterations raise SSR over B0.1, and how much CLIP-aes does it cost?
+
+### Method
+
+- Baseline: `code/configs/b0-srg150.json` (the B0.1 result)
+- Change: `srmpgd_num_iteration` from null to 20.
+- Runs: `b0-srg150-mpgd20` (seeds 0, 1, 2), job 932899
+- Reference value from the paper, Table 7: SSR 100% with SR-MPGD.
+- Note: the released SR-MPGD uses SGD with lr 0.1 on 100 · λ₁ · SRL, so its step on SRL is 0.1 · 100 · 150 = 1500. The paper uses γ = 1000.
+
+### Result
+
+| Run | Dev SSR (ZXing / WeChat) | Dev CLIP-aes | Confirmation SSR (ZXing / WeChat) |
+|---|---|---|---|
+| b0-srg150 | 50% / 94% | 5.27 | 17% / 58% |
+| b0-srg150-mpgd20 | 61% / 100% | 5.12 | 17% / 75% |
+
+Job 932899 took 11.3 min with B0.3. SR-MPGD adds 2.1 s per example (stage 2: 9.0 s → 11.1 s), and peak VRAM stays at 14.4 GB.
+It drives the module error rate to 0.0% on both splits.
+
+| Metric | Dev Δ, 95% CI | Confirmation Δ, 95% CI |
+|---|---|---|
+| WeChat SSR | +0.06, [0.00, 0.17] | +0.17, [0.00, 0.42] |
+| CLIP-aes | −0.15, [−0.22, −0.08] | −0.53, [−0.74, −0.33] |
+
+B0.5 on `b0-srg150-mpgd20` dev: WeChat reads all 18. ZXing fails 7, all with 0 wrong modules.
+
+### Analysis
+
+**SR-MPGD is not adopted into the default baseline.** It raises SSR, but neither interval excludes zero, so the rule does not support the gain.
+It lowers CLIP-aes on both splits, and both intervals exclude zero. On the scene prompts, the loss is 0.53, larger than the whole SRPG cost of 0.40 in B0.1.
+In `results/b0-srg150-mpgd20/confirmation.grid.jpg`, the final images read more as QR codes: modules become flatter and blockier, and the ramen and the coffee shop lose detail.
+
+The paper's headline result uses SR-MPGD, so the team should report both variants: `b0-srg150` (SRPG) and `b0-srg150-mpgd20` (SRPG + SR-MPGD).
+
+**ZXing still fails 7 of 18 images with zero wrong modules.** So SR-MPGD fixes module values, but it does not fix what ZXing objects to. This supports the B0.5 finding.
+
+## B0.3 — Effect of λ₂
+
+### Question
+
+Does the perceptual guidance scale λ₂ change the final image at all in the released code?
+
+### Method
+
+- Baseline: `code/configs/b0-srg150.json` (the B0.1 result)
+- Change: `perceptual_guidance_scale` from 3 to 0.
+- Runs: `b0-srg150-pg0` (seeds 0, 1, 2), dev set only, job 932899
+- Prediction: the final images are identical pixel for pixel, because `PerceptualLoss` detaches its output (`diffqrcoder/losses/perceptual_loss.py:64`).
+- Check: the maximum absolute pixel difference between `b0-srg150` and `b0-srg150-pg0` for each example.
+- Why it matters: if the prediction holds, Toy B (3g) needs a working perceptual term. Otherwise, a relaxed RS loss inside the budget leaves no guidance at all.
+
+### Result
+
+| Run | Max pixel difference | Dev SSR (ZXing / WeChat) |
+|---|---|---|
+| b0-srg150 | — | 50% / 94% |
+| b0-srg150-pg0 | 46–229 per example | 56% / 100% |
+
+Stage-1 images: maximum pixel difference 0, so stage 1 is deterministic.
+
+Rerun check, same config (λ₁ = 150, seed 0, 6 dev prompts) in two jobs, `b0-cal-srg150` and `b0-srg150`: final images differ by up to 222 levels. The same holds for λ₁ = 500 (`b0-smoke` and `b0-cal-paper`, P1: 45 levels).
+
+Gradient check on CPU (`diffqrcoder.losses.PerceptualLoss` on random 64 × 64 images): the loss has `requires_grad=False` and `grad_fn=None`. The gradient of λ₂·P + (x²).mean() is identical for λ₂ = 3 and λ₂ = 0, with a difference of 0.0.
+
+### Analysis
+
+**The prediction holds, but the pixel test cannot show it.** Stage 2 is not deterministic: the same config and z_T give final images that differ by up to 222 levels between jobs.
+So the λ₂ difference (up to 229) is the same size as rerun noise, and the pixel test is inconclusive.
+The gradient check settles the question at the code level: `PerceptualLoss` returns a detached value, so λ₂ cannot change the guidance. The B0.3 differences are rerun noise.
+
+**Stage-2 nondeterminism.** Inferred: the backward pass through the UNet and the VAE decoder uses non-deterministic CUDA kernels, such as atomic adds in convolution gradients, and the 40 guided steps amplify the small differences.
+At the metric level, the rerun gap is small. On the 6 shared examples, mean CLIP-aes moves by 0.04 (at most 0.13 per example), WeChat SSR does not move, and ZXing SSR keeps its mean but flips single examples.
+Every decision in B0.1 and B0.2 rests on differences larger than this gap.
+
+**Consequence for Toy B (3g).** The released guidance has no working perceptual term. If the relaxed RS loss replaces SRL, guidance inside the budget is zero, and the comparison becomes SRL against plain ControlNet.
+So Toy B needs a decision: fix the perceptual term (for example, LPIPS with gradients) in both arms, or state that the comparison has no perceptual anchor.
+
+## B0.5 — Failure analysis
+
+### Question
+
+Where do the wrong modules of the failed decodes lie, and do ZXing and WeChat fail on the same images?
+
+### Method
+
+- Input: the module maps and scores of `b0-srg150` and `b0-srg50`. No GPU and no new images.
+- Script: `code/failures.py`. It labels each module as finder (with separators), format (with the dark module), timing, alignment, or data. The region sizes are 192, 31, 26, 25, and 567, which sum to 29² = 841.
+- Per example: wrong modules per region for stage 1 and the final image, plus both decoder results.
+- Per split: decoder agreement counts and the mean wrong modules per region for read and failed images.
+- Images: `results/<run>/<split>.failures.jpg` shows every final image that a decoder fails. Its wrong modules are outlined by region: red finder, orange format, yellow timing, magenta alignment, cyan data.
+- Out of scope: wrong codewords per block and budget usage, which need the codeword map (tasks 1d and 3c).
+
+Test on `b0-cal-paper` (6 dev examples, λ₁ = 500):
+
+- P1 fails both decoders. It has 23 wrong finder modules: the bottom-left finder is gone, so neither decoder can locate the code.
+- P5 fails only ZXing, with 2 wrong data modules and no wrong function modules. So module errors do not explain every ZXing failure. Inferred: ZXing is more sensitive to color and contrast than to module values.
+
+### Result
+
+Agreement counts final images. "WeChat only" means WeChat reads the code and ZXing fails.
+
+| Run, split | Both / WeChat only / ZXing only / none | Mean wrong data modules, ZXing failed vs read | Mean wrong data modules, WeChat failed vs read |
+|---|---|---|---|
+| b0-srg150, dev | 9 / 8 / 0 / 1 | 0.56 vs 0.78 | 1.0 vs 0.65 |
+| b0-srg150, confirmation | 2 / 5 / 0 / 5 | 2.6 vs 0.5 | 4.2 vs 0.86 |
+| b0-srg50, dev | 7 / 8 / 1 / 2 | 1.2 vs 1.38 | 0.67 vs 1.4 |
+| b0-srg50, confirmation | 0 / 1 / 0 / 11 | 8.9 vs — | 9.6 vs 2.0 |
+
+Function-module errors are rare in every run: at most 2.0 finder modules on average, and only in `b0-srg50` confirmation.
+
+### Analysis
+
+**Most decode failures are not module errors.** In `b0-srg150` dev, ZXing fails 9 of 18 images. Yet those images have fewer wrong modules (0.56) than the images it reads (0.78), and no wrong function modules.
+So our module reader, which copies SRL's central-window reading at threshold 0.5, says these codes are nearly perfect, while ZXing cannot read them.
+Only on the confirmation scenes do failed images carry clearly more wrong modules (4.2 against 0.86 for WeChat).
+
+**The ZXing failures share decorated finders.** In `results/b0-srg150/dev.failures.jpg`, the failed images look like clean codes, but their finder centers hold apples, roses, the moon, or tomatoes.
+Inferred: ZXing locates a code by scanning for the 1:1:3:1:1 finder ratio, and decoration inside the finder breaks that scan. WeChat uses a CNN detector, so it is more tolerant.
+
+**Consequence for the team (tasks 3c, 3d, 3e).** A budget measure built on SRL's module reading would report almost no used RS budget for these images, but a real decoder still fails on half of them.
+So the 3d gate should count errors with a decoder-faithful reading, or report decoder failures next to the budget numbers. Otherwise, the gate can pass on a measurement that misses the real failure cause.
+Finder and format modules sit outside RS, as the guide says. These results add that their *appearance*, not only their bit value, decides detection.
+
+## B0.4 — ControlNet version (dropped)
+
+### Question
+
+Do QR Monster v1 and v2 give different SSR or CLIP-aes under the paper settings?
+
+### Method
+
+- Baseline: `code/configs/b0-paper.json`
+- Change: ControlNet weights from v2 to v1.
+- Runs: `b0-cn-v1` (seeds 0, 1, 2), dev set only
+
+### Result
+
+| Run | Dev SSR (ZXing / WeChat) | Dev CLIP-aes |
+|---|---|---|
+| b0-paper | | |
+| b0-cn-v1 | | |
+
+### Analysis
+
+Pending.

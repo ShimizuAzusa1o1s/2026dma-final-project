@@ -1,0 +1,31 @@
+{
+  "run": "b0-smoke",
+  "set": "dev",
+  "config": "code/configs/b0-smoke.json",
+  "seeds": [
+    0
+  ],
+  "commit": "e24ea73",
+  "n": 1,
+  "target": "Thanks reviewer!",
+  "metrics": {
+    "stage1_s": 2.39,
+    "stage2_s": 8.94,
+    "peak_vram_gb": 14.34,
+    "stage1_ssr_zxing": 0.0,
+    "stage1_ssr_wechat": 0.0,
+    "stage1_module_err_data": 0.0635,
+    "stage1_module_err_m0": 0.0123,
+    "stage1_clip_aes": 6.4804,
+    "stage1_clip_score": 0.3059,
+    "stage1_clip_m0": 0.1998,
+    "final_ssr_zxing": 0.0,
+    "final_ssr_wechat": 0.0,
+    "final_module_err_data": 0.0353,
+    "final_module_err_m0": 0.0,
+    "final_clip_aes": 3.8974,
+    "final_clip_score": 0.1781,
+    "final_clip_m0": 0.1393,
+    "forced_back_m0": 1.0
+  }
+}
